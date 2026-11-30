@@ -9,9 +9,10 @@ import * as S from './PostDetailPage.styles';
 
 function PostDetailPage() {
   const postId = Number(useParams().postId);
+  const isValidId = Number.isInteger(postId) && postId > 0;
   const navigate = useNavigate();
   const authorizationCode = useAuthStore((state) => state.authorizationCode);
-  const { data: post, isPending, isError } = usePostDetail(postId);
+  const { data: post, isPending, isError } = usePostDetail(postId, isValidId);
   const { mutate: deletePost, isPending: isDeleting } = useDeletePost();
 
   function handleDelete() {
@@ -37,7 +38,8 @@ function PostDetailPage() {
     <section>
       <S.BackLink to="/posts">← 목록으로</S.BackLink>
 
-      {isPending && <S.Message>게시글을 불러오는 중이에요...</S.Message>}
+      {!isValidId && <S.Message>존재하지 않는 게시글이에요.</S.Message>}
+      {isValidId && isPending && <S.Message>게시글을 불러오는 중이에요...</S.Message>}
       {isError && <S.Message>게시글을 불러오지 못했어요.</S.Message>}
 
       {post && (

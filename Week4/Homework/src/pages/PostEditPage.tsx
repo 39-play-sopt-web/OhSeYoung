@@ -11,11 +11,12 @@ import * as S from './PostEditPage.styles';
 
 function PostEditPage() {
   const postId = Number(useParams().postId);
-  const { data: post, isPending, isError } = usePostDetail(postId);
+  const isValidId = Number.isInteger(postId) && postId > 0;
+  const { data: post, isPending } = usePostDetail(postId, isValidId);
 
+  if (!isValidId) return <S.Message>존재하지 않는 게시글이에요.</S.Message>;
   if (isPending) return <S.Message>게시글을 불러오는 중이에요...</S.Message>;
-  if (isError) return <S.Message>게시글을 불러오지 못했어요.</S.Message>;
-
+  if (!post) return <S.Message>게시글을 불러오지 못했어요.</S.Message>;
   // 기존 값을 useState 초기값으로 넣으려고 데이터 받은 뒤에 폼 렌더링
   return <EditForm post={post} />;
 }

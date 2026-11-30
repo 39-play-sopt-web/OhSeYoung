@@ -11,9 +11,10 @@ export const usePostList = (keyword: string) => {
   });
 };
 
-export const usePostDetail = (postId: number) => {
+export const usePostDetail = (postId: number, enabled: boolean) => {
   return useQuery({
     queryKey: ['post', postId],
     queryFn: () => getPostDetail(postId),
+    enabled,
   });
 };
