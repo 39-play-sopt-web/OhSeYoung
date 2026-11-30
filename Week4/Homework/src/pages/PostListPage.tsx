@@ -8,13 +8,21 @@ function PostListPage() {
   const [keyword, setKeyword] = useState('');
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  const { data, isPending, isError, hasNextPage, isFetchingNextPage, fetchNextPage } =
-    usePostList(keyword);
+    const {
+    data,
+    isPending,
+    isError,
+    hasNextPage,
+    isFetching,
+    isFetchingNextPage,
+    isFetchNextPageError,
+    fetchNextPage,
+  } = usePostList(keyword);
 
   const posts = data?.pages.flatMap((page) => page.posts) ?? [];
 
   useEffect(() => {
-    if (!bottomRef.current || !hasNextPage || isFetchingNextPage) return;
+        if (!bottomRef.current || !hasNextPage || isFetching || isFetchNextPageError) return;
 
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
@@ -24,7 +32,7 @@ function PostListPage() {
     observer.observe(bottomRef.current);
 
     return () => observer.disconnect();
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+    }, [hasNextPage, isFetching, isFetchNextPageError, fetchNextPage]);
 
   function handleSearch(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -67,6 +75,7 @@ function PostListPage() {
       </S.PostList>
 
       {isFetchingNextPage && <S.Message>더 불러오는 중...</S.Message>}
+      {isFetchNextPageError && <S.Message>게시글을 더 불러오지 못했어요.</S.Message>}
       <div ref={bottomRef} />
     </section>
   );
