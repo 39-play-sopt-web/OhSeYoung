@@ -17,10 +17,11 @@ export const useUpdatePost = () => {
 
   return useMutation({
     mutationFn: updatePost,
-    onSuccess: (_, { postId }) => {
-      queryClient.invalidateQueries({ queryKey: ['posts'] });
-      queryClient.invalidateQueries({ queryKey: ['post', postId] });
-    },
+    onSuccess: (_, { postId }) =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['posts'] }),
+        queryClient.invalidateQueries({ queryKey: ['post', postId] }),
+      ]),
   });
 };
 
