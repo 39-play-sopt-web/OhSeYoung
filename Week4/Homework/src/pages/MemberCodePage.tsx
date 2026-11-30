@@ -31,6 +31,7 @@ function MemberCodePage() {
         <S.Select
           aria-label="파트 선택"
           value={part}
+          disabled={isPending}
           onChange={(e) => setPart(e.target.value as Part)}
         >
           <option value="" disabled>
